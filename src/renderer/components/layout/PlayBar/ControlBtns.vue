@@ -6,6 +6,7 @@
         <use xlink:href="#icon-add-2" />
       </svg>
     </button>
+    <current-play-list-btn />
     <button :class="$style.titleBtn" :aria-label="toggleDesktopLyricBtnTitle" @click="toggleDesktopLyric" @contextmenu="toggleLockDesktopLyric">
       <svg v-show="appSetting['desktopLyric.enable']" version="1.1" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" height="100%" viewBox="0 0 512 512" space="preserve">
         <use xlink:href="#icon-desktop-lyric-on" />
@@ -25,8 +26,12 @@ import { ref } from '@common/utils/vueTools'
 import useToggleDesktopLyric from '@renderer/utils/compositions/useToggleDesktopLyric'
 import { musicInfo, playMusicInfo } from '@renderer/store/player/state'
 import { appSetting } from '@renderer/store/setting'
+import CurrentPlayListBtn from './CurrentPlayListBtn.vue'
 
 export default {
+  components: {
+    CurrentPlayListBtn,
+  },
   setup() {
     const isShowAddMusicTo = ref(false)
     const {

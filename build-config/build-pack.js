@@ -96,6 +96,25 @@ const linuxOptions = {
       },
     },
   },
+  // electron-builder's pacman defaults still reference the removed http-parser
+  // package on current Arch; use repo-available package names instead.
+  pacman: {
+    depends: [
+      'c-ares',
+      'ffmpeg',
+      'gtk3',
+      'libevent',
+      'libvpx',
+      'libxslt',
+      'libxss',
+      'minizip',
+      'nss',
+      're2',
+      'snappy',
+      'libnotify',
+      'libayatana-appindicator',
+    ],
+  },
   appImage: {
     license: './licenses/license_zh.txt',
     category: 'Utility;AudioVideo;Audio;Player;Music;',
